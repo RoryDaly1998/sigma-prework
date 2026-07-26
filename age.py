@@ -3,7 +3,7 @@ import datetime
 def validate_and_format_input(date_of_birth, today):
     '''Returns the user input as a date object.
     Returns false if the input cannot be formatted or is a date in the future.'''
-    
+
     date_format = '%d/%m/%Y'
 
     try:
@@ -24,7 +24,9 @@ date_of_birth = input('Please type in your date of birth in the format dd/mm/yyy
 formatted_input = validate_and_format_input(date_of_birth, today)
 
 while formatted_input is False:
-    new_date_of_birth = input('Please enter a valid input: ')
+    new_date_of_birth = input(
+        'Please enter a valid input (you must enter a date which is in the past and is in the format dd/mm/yyyy): '
+        )
     formatted_input = validate_and_format_input(new_date_of_birth, today)
 
 time_difference = today - formatted_input
